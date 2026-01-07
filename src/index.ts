@@ -3,6 +3,10 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import todoRoutes from "./routes/todo";
+import authRouter from "./routes/auth";
+
+
+
 dotenv.config();
 const app: Application = express();
 const PORT = process.env.PORT || 4000;
@@ -16,6 +20,7 @@ app.use("/api/todos", todoRoutes);
 app.get("/", (req: Request, res: Response) => {
     res.json({ status: "OK", message: "Todo API running" });
 });
+app.use("/api/auth", authRouter);
 // Connect to Mongo and start server
 if (!MONGODB_URI) {
     console.error("MONGODB_URI is not set in .env");
